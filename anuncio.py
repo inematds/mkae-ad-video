@@ -32,7 +32,7 @@ CAMERAS = {"aproxima", "afasta", "direita", "esquerda", "sobe", "desce", "batida
 MARCAS = {"site", "produto"}
 SOBRA = 1.3  # o autor da receita gerou 9 blocos para usar 7
 FPS = 30
-CAMPOS_MOTOR = ("nome", "onde", "corte_interno", "som", "duracoes", "entrada", "refs_max", "idioma", "avisos", "fonte", "conferido_em", "testado")
+CAMPOS_MOTOR = ("nome", "onde", "corte_interno", "som", "duracoes", "entrada", "idioma", "fonte", "conferido_em", "testado")
 
 
 class Erro(Exception):
@@ -62,7 +62,7 @@ def motor(nome):
     faltam = [c for c in CAMPOS_MOTOR if c not in todos[nome]]
     if faltam:
         raise Erro(f"A ficha '{nome}' em motores.json não tem: {', '.join(faltam)}. O que cada campo quer dizer está no começo do arquivo.")
-    return nome, todos[nome]
+    return nome, {"refs_max": 3, "avisos": [], **todos[nome]}
 
 
 def problemas(p):
@@ -678,7 +678,11 @@ def cmd_novo(a):
 
 def cmd_motores(a):
     for k in motores():
-        _, m = motor(k)
+        try:
+            _, m = motor(k)
+        except Erro as e:
+            print(f"{k:9} ficha incompleta: {e}")
+            continue
         d = m["duracoes"]
         dur = "/".join(map(str, d)) if isinstance(d, list) else f"{d['min']} a {d['max']}"
         som = {"nativo": "voz e som no clipe", "boca": "boca no clipe, voz à parte", "nao": "voz e som à parte"}[m["som"]]

@@ -121,18 +121,24 @@ class Motores(Base):
         kit = self.t / "kit"
         shutil.copytree(RAIZ, kit, ignore=shutil.ignore_patterns(".git", "guia", "exemplo", "handoffs", "capa"))
         d = json.loads((kit / "motores.json").read_text())
-        d["kling"].pop("refs_max")
+        d["kling"].pop("refs_max")  # opcional: vale 3
+        d["veo"].pop("som")
         d["seedance"]["refs_max"] = 2
         (kit / "motores.json").write_text(json.dumps(d))
 
         def roda(*a):
             r = subprocess.run([sys.executable, str(kit / "anuncio.py"), *map(str, a)], capture_output=True, text=True)
             return r.returncode, r.stdout + r.stderr
-        cod, s = roda("custo", self.p, "--motor", "kling")
+        self.assertIn("4 clipes", roda("custo", self.p, "--motor", "kling")[1])
+        cod, s = roda("custo", self.p, "--motor", "veo")
         self.assertEqual(cod, 1)
-        self.assertIn("refs_max", s)
+        self.assertIn("não tem: som", s)
         self.assertNotIn("Traceback", s)
-        self.assertIn("1 cena por clipe", roda("motores")[1].split("kling")[0])  # com 2 imagens, avisa antes
+        cod, lista = roda("motores")
+        self.assertEqual(cod, 0)
+        self.assertIn("1 cena por clipe", lista.split("kling")[0])  # com 2 imagens, avisa antes
+        self.assertIn("ficha incompleta", lista)
+        self.assertIn("camera", lista)  # uma ficha ruim não esconde as outras
         self.assertIn("8 clipes", roda("custo", self.p, "--motor", "seedance")[1])
 
     def test_receita_nao_fala_de_um_servico_so(self):
