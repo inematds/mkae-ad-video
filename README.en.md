@@ -6,72 +6,72 @@
 
 ## What it is
 
-You want a comedy ad for your business without subscribing to yet another service for it. **Ads in Blocks** is a free kit: you split the joke into blocks of two short scenes, and the kit writes the prompts for the video generator you already have. A generator is the service that turns text and images into video. Profiles for Seedance, Kling, Veo, MiniMax, Wan and Agnes come ready to use. If you have none of them, the kit animates still images on your computer. At the end, it puts everything together, adjusts the volume and adds your brand.
+You want a comedy ad for your business without subscribing to yet another service for it. **Ads in Blocks** is a free kit: you split the joke into blocks of two short scenes, and the kit writes the prompts for the video generator you already have. A generator is the service that turns text and images into video. Profiles for Seedance, Kling, Veo, MiniMax, Wan and Agnes come ready. If you have none of them, the kit animates the still images on your computer. At the end, it puts everything together, adjusts the volume and adds your brand.
 
 ## 📖 User guide
 
-Full guide, with the finished example: **https://inematds.github.io/mkae-ad-video/guia/en/** · Build it from scratch: **[PLAYBOOK.md](PLAYBOOK.en.md)**
+Full guide, with the ready-made example: **https://inematds.github.io/mkae-ad-video/guia/en/** · Build it from scratch: **[PLAYBOOK.md](PLAYBOOK.en.md)**
 
 ## Ask your AI to do it with you
 
 ```
-Read the repository https://github.com/inematds/mkae-ad-video (the README, motores.json and exemplo/plano.json). Explain to me in plain language what it does and what it does not do. Do not install or change anything before I say yes.
+Read the repository https://github.com/inematds/mkae-ad-video (the README, motores.json and exemplo/plano.json). Explain to me in plain language what it does and what it doesn't do. Don't install or change anything before I say yes.
 Once I say yes, download the kit, run the tests and show me the result.
-Then ask me, one thing at a time: what my business is, what goes wrong in its daily routine, which video generator I have (or none) and the ad format.
+Then ask me, one thing at a time: what my business is, what goes wrong in its daily routine, which video generator I have (or none) and the format of the ad.
 Give me 3 joke ideas in blocks of two scenes. I pick one, and you fill in plano.json and run the check.
 Make the images and show them to me one by one before moving on.
 If I have a generator, tell me how many clips and seconds there are, wait for me to see the price and write the prompts. Start with just one clip.
-Never generate video, spend credits, use a paid key or send email unless I ask you to.
+Never generate video, spend credits, use a paid key or send email unless I ask.
 Talk to me in English; the program writes in Portuguese.
 ```
 
-## What changes with each generator
+## What changes in each generator
 
 | Name in the kit | Generator | Clip | Scenes per clip | Voice and sound | The 8-scene example needs |
 |---|---|---|---|---|---|
 | `seedance` | Seedance 2.6 | 4 to 30 s | two | in the clip | 4 clips, 24 s |
-| `kling` | Kling 3.0 Omni | 3 to 15 s | two | mouth in the clip, voice separate | 4 clips, 24 s |
+| `kling` | Kling 3.0 Omni | 3 to 15 s | two | lip movement in the clip, voice separate | 4 clips, 24 s |
 | `veo` | Veo 3.1 | 8 s | one | in the clip | 8 clips, 64 s |
 | `minimax` | MiniMax H3 (Hailuo) | 5 to 15 s | one | in the clip | 8 clips, 40 s |
 | `wan` | Wan 2.6 | 5, 10 or 15 s | one | in the clip | 8 clips, 40 s |
 | `agnes` | Agnes | 3 to 20 s | one | separate | 8 clips, 26 s |
-| `camera` | none: camera by code | any length | one | separate | nothing to generate |
+| `camera` | none: camera by code | any | one | separate | nothing to generate |
 
-**Tested by us from start to finish: only the `camera` path.** The others follow the published limits, with source and date in [motores.json](motores.json). So make one clip, look at it and only then make the others.
+**Tested by us end to end: only the `camera` path.** The others follow the published limits, with source and date in [motores.json](motores.json). So make one clip, look at it and only then make the others.
 
 ## How much it costs
 
 The guide and the kit are free. What may cost money is the video generator you choose.
 
 - **⚙️ Program, no charge:** checking the plan, writing the prompts, doing the math, animating by code and assembling.
-- **🧠 AI by subscription:** the images are made with Codex and use your ChatGPT plan's quota. You can use another image generator.
-- **🔌 Video generator:** you use it on the service's website, with your own account. Check the price on the official website. The kit does not call any generator on its own.
-- **Reference:** the author of the recipe spent 315 credits (35 per 5 s block in 720p) on a 34 s ad, in Seedance 2.6 through Higgsfield, on 22/12/2026.
+- **🧠 AI by subscription:** the images are made through Codex and use your ChatGPT plan's quota. You can use another image generator.
+- **🔌 Video generator:** you use it on the service's website, with your own account. Check the price on the official site. The kit doesn't call any generator on its own.
+- **Reference:** the author of the recipe spent 315 credits (35 per 5 s block at 720p) on a 34 s ad, on Seedance 2.6 through Higgsfield, on 22/12/2026.
 
 ## What's in the kit
 
-This kit lets you make an AI ad without depending on a single generator. For that, you get:
+This kit is for making an AI ad without depending on a single generator. For that, you get:
 
 **A program (`anuncio.py`):**
 
-| Piece | What it is for | Command |
+| Part | What it's for | Command |
 |---|---|---|
-| Plan check | Finds lines that don't fit in the time, scenes without sound and wrong blocks | `confere` |
-| Ready-made prompts | Writes the text for each image and clip in your generator's format, plus the list of what to attach | `pedidos` |
-| Ad math | Tells you how many clips and seconds to generate and how much it costs at the price you type in | `custo` |
-| Images with Codex | Makes the character, location and scenes, without redoing what is already done | `quadros` |
-| Camera by code | Animates the still images, with no generator | `camera` |
+| Plan check | Finds a line that doesn't fit the time, a scene with no sound and a wrong block | `confere` |
+| Ready prompts | Writes the text for each image and clip in your generator's format, and the list of what to attach | `pedidos` |
+| Ad math | Says how many clips and seconds to generate and how much it costs with the price you type in | `custo` |
+| Images through Codex | Makes character, location and scenes, without redoing what's already done | `quadros` |
+| Camera by code | Animates the still images, without a generator | `camera` |
 | Assembly | Finds the cut, evens out the volume, adds voice, sound, music and end card | `monta` |
-| Brand swap | Copies the ad and lists only what needs to be redone | `troca` |
+| Brand swap | Copies the ad and lists only what needs redoing | `troca` |
 
-**And what comes with it:**
+**And what comes along:**
 
-- **[Generator profiles](motores.json)**: length, cut, sound, things to watch out for, source and date for each one.
+- **[Generator profiles](motores.json)**: duration, cut, sound, cautions, source and date for each one.
 - **[The bread ad](exemplo/)**: the complete example, with plan, images, sounds and the finished video.
-- **[Blank plan](modelos/plano.json)** and **[brand sheet](modelos/marca.json)**: for you to fill in.
-- **[Two emails](modelos/emails.md)**: for offering a sample, with no promise of a sale.
+- **[Blank plan](modelos/plano.json)** and **[brand sheet](modelos/marca.json)**: to fill in.
+- **[Two emails](modelos/emails.md)**: to offer a sample, with no promise of a sale.
 - **[Playbook](PLAYBOOK.en.md)**: how to build the system from an empty folder.
-- **[16 tests](tests/)**: check that the program works on your computer.
+- **[17 tests](tests/)**: they check that the program works on your computer.
 
 ---
 
@@ -81,24 +81,24 @@ Python 3.9+ (standard library only) and ffmpeg. The Codex CLI is optional, for t
 
 ```bash
 git clone https://github.com/inematds/mkae-ad-video && cd mkae-ad-video
-python3 -m unittest discover -s tests     # 16 tests, no internet and no key
+python3 -m unittest discover -s tests     # 17 tests, no internet and no key
 python3 anuncio.py motores
 python3 anuncio.py confere exemplo
 ```
 
-Remake the example without spending video credits:
+Redo the example without spending video credits:
 
 ```bash
 python3 anuncio.py camera exemplo
 python3 anuncio.py monta exemplo --motor camera   # outputs exemplo/anuncio-camera.mp4
 ```
 
-| Variable | What it is for |
+| Variable | What it's for |
 |---|---|
 | `INEMA_VIDEO_MOTOR` | The default generator when you don't pass `--motor` |
 | `ANUNCIO_CODEX_ARGS` | `codex exec` options for the `quadros` command (model, permissions). Default: `-s workspace-write` |
 
-**Another generator?** Copy a profile in `motores.json`, change the fields and use the new name in `--motor`. What each field means is at the top of the file.
+**Another generator?** Copy a profile in `motores.json`, change the fields and use the new name in `--motor`. What each field means is at the start of the file.
 
 ## The process, from start to finish
 
@@ -106,20 +106,22 @@ Legend: 🧠 you + AI · ⚙️ program · 🎬 video generator
 
 1. ⚙️ `python3 anuncio.py novo meu-anuncio`: creates the folder with the blank plan.
 2. 🧠 Fill in `meu-anuncio/plano.json`: character, location, blocks of two scenes, lines and sounds.
-3. ⚙️ `python3 anuncio.py confere meu-anuncio`: points out everything that is missing at once.
+3. ⚙️ `python3 anuncio.py confere meu-anuncio`: points out everything that's missing at once.
 4. 🧠 Put the website screenshot and the product photo in `meu-anuncio/marca/`.
-5. ⚙️ `python3 anuncio.py quadros meu-anuncio`: makes the images with Codex. Without it, use the texts in `pedidos/1-imagens/`.
-6. 🧠 Look at the images one by one. To redo one, delete the file and run it again.
-7. ⚙️ `python3 anuncio.py custo meu-anuncio --motor kling --preco 1.5`: the math, with the price of one second as shown on the service's screen.
-8. ⚙️ `python3 anuncio.py pedidos meu-anuncio --motor kling`: writes `pedidos/LISTA-kling.md`.
-9. 🎬 Generate **one** clip, look at it and generate the others. Save them in `clipes/kling/` with the name from the list. No generator: `python3 anuncio.py camera meu-anuncio`.
-10. 🧠 Record the lines in `voz/` and put the sounds in `som/`, if the clip comes out silent.
+5. ⚙️ `python3 anuncio.py pedidos meu-anuncio --motor kling`: writes the prompts for the images and clips and `pedidos/LISTA-kling.md`. Without a generator, replace `kling` with `camera` here and in step 11.
+6. ⚙️ `python3 anuncio.py quadros meu-anuncio`: makes the images through Codex. Without Codex, paste the texts from `pedidos/1-imagens/` into your image generator and save them in `quadros/`, with the names from the list.
+7. 🧠 Look at the images one by one. To redo one, delete the file and run it again.
+8. Make the clips, using one of these paths:
+   - 🎬 **With a generator:** `python3 anuncio.py custo meu-anuncio --motor kling --preco 1.5` shows the math, with the price of one second as seen on the service's screen. Generate **one** clip, look at it and generate the others. Save them in `clipes/kling/`, with the names from the list.
+   - ⚙️ **Without a generator:** record the voices first (step 9) and run `python3 anuncio.py camera meu-anuncio`. The scene waits for the line to finish.
+9. 🧠 If the clip comes out silent, record the lines in `voz/` and put the sounds in `som/`.
+10. ⚙️ `python3 anuncio.py motores`, if in doubt: shows whether your generator delivers voice and sound.
 11. ⚙️ `python3 anuncio.py monta meu-anuncio --motor kling`: outputs `meu-anuncio/anuncio-kling.mp4`.
 12. 🧠 Watch it without sound, then with sound.
-13. ⚙️ Another brand: `python3 anuncio.py troca meu-anuncio outro-anuncio --marca marca.json --motor kling`.
+13. ⚙️ Another brand: `cp modelos/marca.json marca.json`, fill it in, and `python3 anuncio.py troca meu-anuncio outro-anuncio --marca marca.json --motor kling`.
 
 ## Origin
 
-The recipe of two-scene blocks (locking the character and location, fixing the image before the video, marking the cut and the sound in the prompt, swapping the brand in three places) was shown by Andy Lo, from the AI Video Lab channel, in December 2026, with Seedance 2.6 and Higgsfield, in a sponsored video. This repository does not include their texts, images or character: the program, the prompts in Portuguese, the generator profiles and the example ad are by INEMA.
+The recipe of two-scene blocks (locking character and location, fixing the image before the video, marking the cut and the sound in the prompt, swapping the brand in three points) was shown by Andy Lo, from the AI Video Lab channel, in December 2026, with Seedance 2.6 and Higgsfield, in a sponsored video. This repository doesn't include their texts, images or character: the program, the prompts in Portuguese, the generator profiles and the example ad are by INEMA.
 
 A research and education project by [INEMA.CLUB](https://inema.club). MIT License.

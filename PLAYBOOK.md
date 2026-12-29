@@ -31,7 +31,7 @@ mkae-ad-video/
 │   ├── voz/  som/        as falas e os sons
 │   ├── marca/            print do site e foto do produto
 │   └── anuncio-camera.mp4
-└── tests/test_anuncio.py 16 testes
+└── tests/test_anuncio.py 17 testes
 ```
 
 ## 4. Passos
@@ -43,11 +43,11 @@ git clone https://github.com/inematds/mkae-ad-video && cd mkae-ad-video
 python3 -m unittest discover -s tests
 ```
 
-**Conferência:** a última linha diz `OK` e a anterior, `Ran 16 tests`. Sem ffmpeg, 5 testes são pulados: instale e rode de novo.
+**Conferência:** a última linha diz `OK` e a anterior, `Ran 17 tests`. Sem ffmpeg, 5 testes são pulados: instale e rode de novo.
 
 ### Passo 2 — Entender a separação · 🧠
 
-A ideia do sistema é uma só: **o plano nunca cita gerador**. Tudo o que muda de um para outro cabe em seis campos da ficha:
+A ideia do sistema é uma só: **o plano nunca cita gerador**. Tudo o que muda de um para outro cabe na ficha:
 
 ```json
 "kling": {
@@ -56,6 +56,7 @@ A ideia do sistema é uma só: **o plano nunca cita gerador**. Tudo o que muda d
   "som": "boca",
   "duracoes": {"min": 3, "max": 15},
   "entrada": "referencias",
+  "refs_max": 3,
   "idioma": "pt"
 }
 ```
@@ -63,6 +64,7 @@ A ideia do sistema é uma só: **o plano nunca cita gerador**. Tudo o que muda d
 - `corte_interno`: o gerador faz duas cenas num clipe só? Se não faz, cada cena vira um clipe.
 - `som`: a voz vem no clipe (`nativo`), só a boca (`boca`) ou nada (`nao`).
 - `entrada`: a imagem é referência (`referencias`) ou é o primeiro quadro (`quadro`).
+- `refs_max`: quantas imagens ele aceita. Duas cenas num clipe pedem três; com menos, o programa faz uma cena por clipe.
 
 **Conferência:** `python3 anuncio.py motores` → lista de 7 opções, cada uma com a linha `testado`.
 
@@ -110,7 +112,7 @@ O `0.40` é só exemplo: digite o preço de um segundo que aparece no seu servi�
 
 **Conferência:** os arquivos de `meu-anuncio/clipes/veo/` têm os nomes da lista.
 
-**Sem gerador:**
+**Sem gerador:** faça antes o passo 6, porque a cena espera a fala terminar.
 
 ```bash
 python3 anuncio.py camera meu-anuncio

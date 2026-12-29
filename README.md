@@ -70,7 +70,7 @@ Este kit serve para você fazer um anúncio com IA sem depender de um gerador s�
 - **[Plano em branco](modelos/plano.json)** e **[ficha de marca](modelos/marca.json)**: para preencher.
 - **[Dois e-mails](modelos/emails.md)**: para oferecer uma amostra, sem promessa de venda.
 - **[Playbook](PLAYBOOK.md)**: como construir o sistema da pasta vazia.
-- **[16 testes](tests/)**: conferem se o programa funciona no seu computador.
+- **[17 testes](tests/)**: conferem se o programa funciona no seu computador.
 
 ---
 
@@ -80,7 +80,7 @@ Python 3.9+ (só biblioteca padrão) e ffmpeg. O Codex CLI é opcional, para o c
 
 ```bash
 git clone https://github.com/inematds/mkae-ad-video && cd mkae-ad-video
-python3 -m unittest discover -s tests     # 16 testes, sem internet e sem chave
+python3 -m unittest discover -s tests     # 17 testes, sem internet e sem chave
 python3 anuncio.py motores
 python3 anuncio.py confere exemplo
 ```
@@ -107,15 +107,17 @@ Legenda: 🧠 você + IA · ⚙️ programa · 🎬 gerador de vídeo
 2. 🧠 Preencher `meu-anuncio/plano.json`: personagem, lugar, blocos de duas cenas, falas e sons.
 3. ⚙️ `python3 anuncio.py confere meu-anuncio`: aponta tudo o que falta de uma vez.
 4. 🧠 Pôr o print do site e a foto do produto em `meu-anuncio/marca/`.
-5. ⚙️ `python3 anuncio.py quadros meu-anuncio`: faz as imagens pelo Codex. Sem ele, use os textos de `pedidos/1-imagens/`.
-6. 🧠 Olhar imagem por imagem. Para refazer uma, apague o arquivo e rode de novo.
-7. ⚙️ `python3 anuncio.py custo meu-anuncio --motor kling --preco 1.5`: a conta, com o preço de um segundo visto na tela do serviço.
-8. ⚙️ `python3 anuncio.py pedidos meu-anuncio --motor kling`: escreve `pedidos/LISTA-kling.md`.
-9. 🎬 Gerar **um** clipe, olhar e gerar os outros. Salvar em `clipes/kling/` com o nome da lista. Sem gerador: `python3 anuncio.py camera meu-anuncio`.
-10. 🧠 Gravar as falas em `voz/` e pôr os sons em `som/`, se o clipe vier mudo.
+5. ⚙️ `python3 anuncio.py pedidos meu-anuncio --motor kling`: escreve os pedidos das imagens e dos clipes e a `pedidos/LISTA-kling.md`. Sem gerador, troque `kling` por `camera` aqui e no passo 11.
+6. ⚙️ `python3 anuncio.py quadros meu-anuncio`: faz as imagens pelo Codex. Sem o Codex, cole os textos de `pedidos/1-imagens/` no seu gerador de imagem e salve em `quadros/`, com os nomes da lista.
+7. 🧠 Olhar imagem por imagem. Para refazer uma, apague o arquivo e rode de novo.
+8. Fazer os clipes, por um destes caminhos:
+   - 🎬 **Com gerador:** `python3 anuncio.py custo meu-anuncio --motor kling --preco 1.5` mostra a conta, com o preço de um segundo visto na tela do serviço. Gere **um** clipe, olhe e gere os outros. Salve em `clipes/kling/`, com os nomes da lista.
+   - ⚙️ **Sem gerador:** grave as vozes primeiro (passo 9) e rode `python3 anuncio.py camera meu-anuncio`. A cena espera a fala terminar.
+9. 🧠 Se o clipe vier mudo, gravar as falas em `voz/` e pôr os sons em `som/`.
+10. ⚙️ `python3 anuncio.py motores`, em caso de dúvida: mostra se o seu gerador entrega voz e som.
 11. ⚙️ `python3 anuncio.py monta meu-anuncio --motor kling`: sai `meu-anuncio/anuncio-kling.mp4`.
 12. 🧠 Assistir sem som, depois com som.
-13. ⚙️ Outra marca: `python3 anuncio.py troca meu-anuncio outro-anuncio --marca marca.json --motor kling`.
+13. ⚙️ Outra marca: `cp modelos/marca.json marca.json`, preencher, e `python3 anuncio.py troca meu-anuncio outro-anuncio --marca marca.json --motor kling`.
 
 ## Origem
 

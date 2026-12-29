@@ -108,6 +108,15 @@ class Motores(Base):
                 if m["som"] == "nao":
                     self.assertNotIn("Fala, em", t)
 
+    def test_respeita_o_limite_de_imagens(self):
+        _, p = A.abrir(self.p)
+        for limite, n, imgs in ((3, 4, 3), (2, 8, 2), (1, 8, 1)):
+            m = {**A.motores()["kling"], "refs_max": limite}
+            cl = A.clipes(p, m)
+            self.assertEqual(len(cl), n)
+            self.assertEqual({len(A.refs_clipe(m, c)) for _, c, _ in cl}, {imgs})
+            self.assertEqual("Imagem 1 é QUEM" in A.pedido_clipe(p, m, *cl[0][1:]), imgs > 1)
+
     def test_receita_nao_fala_de_um_servico_so(self):
         cli("pedidos", self.p, "--motor", "kling")
         for a in (self.p / "pedidos/2-clipes-kling").glob("*.txt"):

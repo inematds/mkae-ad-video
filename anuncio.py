@@ -157,13 +157,24 @@ def duracao(m, precisa):
     return s
 
 
+def cabe_bloco(m):
+    """Duas cenas num clipe pedem 3 imagens: o personagem e as duas cenas."""
+    return m["entrada"] != "referencias" or m["refs_max"] >= 3
+
+
+def refs_clipe(m, cenas):
+    """Imagens a anexar, na ordem, sem passar do limite do gerador."""
+    r = [f"quadros/cena-{c['id']}.jpg" for c in cenas]
+    return ["quadros/personagem.jpg"] + r if m["entrada"] == "referencias" and m["refs_max"] > len(r) else r
+
+
 def clipes(p, m):
     """Quais clipes gerar neste motor: [(nome do arquivo, [cenas], segundos)]."""
     por_id = {c["id"]: c for c in p["cenas"]}
     saida = []
     for n, b in enumerate(p["blocos"], 1):
         cenas = [por_id[i] for i in b]
-        if m["corte_interno"] and len(cenas) == 2:
+        if m["corte_interno"] and len(cenas) == 2 and cabe_bloco(m):
             saida.append((f"bloco-{n}", cenas, duracao(m, sum(c["segundos"] for c in cenas))))
         else:
             saida += [(f"cena-{c['id']}", [c], duracao(m, c["segundos"])) for c in cenas]
@@ -230,7 +241,7 @@ def pedido_cena(p, c, m, ini, fim, rotulo):
 
 def pedido_clipe(p, m, cenas, seg):
     linhas = [f"Clipe de {seg} segundos, {p['formato']}, comercial de comédia filmado de verdade."]
-    if m["entrada"] == "referencias":
+    if len(refs_clipe(m, cenas)) > len(cenas):
         linhas.append(f"Imagem 1 é QUEM ({p['personagem']['nome']}). " +
                       " ".join(f"Imagem {i} é a cena {c['id']}." for i, c in enumerate(cenas, 2)))
     else:
@@ -294,10 +305,7 @@ def cmd_pedidos(a):
             if m["idioma"] == "en":
                 texto = "[Peça à sua IA: passe este pedido para inglês, sem mudar o sentido.]\n\n" + texto
             (v / f"{arq}.txt").write_text(texto, encoding="utf-8")
-            an = [f"quadros/cena-{c['id']}.jpg" for c in cenas]
-            if m["entrada"] == "referencias":
-                an.insert(0, "quadros/personagem.jpg")
-            lista.append(f"| {arq}.txt | {seg} | {', '.join(an)} | clipes/{nome}/{arq}.mp4 |")
+            lista.append(f"| {arq}.txt | {seg} | {', '.join(refs_clipe(m, cenas))} | clipes/{nome}/{arq}.mp4 |")
         lista += ["", "Cuidados com este gerador:", ""] + [f"- {x}" for x in m["avisos"]]
         lista += ["", f"Limites conferidos em {m['conferido_em']} ({m['fonte']}). Testado por nós: {m['testado']}"]
     lista += ["", "## 3. Voz e som", ""]
