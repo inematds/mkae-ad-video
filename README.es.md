@@ -6,7 +6,7 @@
 
 ## Qué es
 
-Quieres un anuncio de comedia para tu negocio sin suscribirte a otro servicio solo para eso. **Anuncio en Bloques** es un kit gratuito: divides el chiste en bloques de dos escenas cortas, y el kit escribe los pedidos para el generador de video que ya tienes. El generador es el servicio que convierte texto e imagen en video. Ya vienen listas las fichas de Seedance, Kling, Veo, MiniMax, Wan y Agnes. Si no tienes ninguno, el kit anima las imágenes fijas en tu computadora. Al final, junta todo, ajusta el volumen y pone tu marca.
+Quieres un anuncio de comedia para tu negocio sin suscribirte a otro servicio solo por eso. **Anuncio en Bloques** es un kit gratuito: divides el chiste en bloques de dos escenas cortas y el kit escribe los pedidos para el generador de video que ya tienes. Un generador es el servicio que convierte texto e imagen en video. Ya vienen listas las fichas de Seedance, Kling, Veo, MiniMax, Wan y Agnes. Si no tienes ninguno, el kit anima las imágenes fijas en tu computadora. Al final, une todo, ajusta el volumen y pone tu marca.
 
 ## 📖 Guía de uso
 
@@ -20,7 +20,7 @@ Cuando te diga que sí, descarga el kit, corre las pruebas y muéstrame el resul
 Después pregúntame, una cosa a la vez: cuál es mi negocio, qué sale mal en su día a día, qué generador de video tengo (o ninguno) y el formato del anuncio.
 Dame 3 ideas de chiste en bloques de dos escenas. Yo elijo una, y tú llenas el plano.json y corres la revisión.
 Haz las imágenes y muéstramelas una por una antes de seguir.
-Si tengo generador, dime cuántos clips y segundos son, espera a que yo vea el precio y escribe los pedidos. Empieza con un solo clip.
+Si tengo generador, dime cuántos clips y segundos son, espera a que yo vea el precio y escribe los pedidos. Empieza por un solo clip.
 Nunca generes video, gastes créditos, uses una clave de pago ni envíes correos sin que yo lo pida.
 Háblame en español latinoamericano; el programa escribe en portugués.
 ```
@@ -37,7 +37,7 @@ Háblame en español latinoamericano; el programa escribe en portugués.
 | `agnes` | Agnes | 3 a 20 s | una | aparte | 8 clips, 26 s |
 | `camera` | ninguno: cámara por código | libre | una | aparte | nada que generar |
 
-**Probado por nosotros de punta a punta: solo el camino `camera`.** Los demás siguen los límites publicados, con fuente y fecha en [motores.json](motores.json). Por eso, haz un clip, míralo y solo entonces haz los demás.
+**Probados por nosotros de principio a fin, el 29/12/2026:** `kling` (114 créditos, 4 clips sin sonido, más la escena del sitio web por código), `minimax` por Magnific (4.400 créditos, 8 clips con voz) y `camera` (nada). Los demás siguen los límites publicados, con fuente y fecha en [motores.json](motores.json). En cualquiera, haz un clip, míralo y solo entonces haz los demás.
 
 ## Cuánto cuesta
 
@@ -46,23 +46,24 @@ La guía y el kit son gratuitos. Lo que puede costar es el generador de video qu
 - **⚙️ Programa, sin cobro:** revisar el plan, escribir los pedidos, hacer la cuenta, animar por código y montar.
 - **🧠 IA por suscripción:** las imágenes salen por Codex y gastan la cuota de tu plan de ChatGPT. Puedes usar otro generador de imágenes.
 - **🔌 Generador de video:** lo usas en el sitio del servicio, con tu cuenta. Revisa el precio en el sitio oficial. El kit no llama al generador por su cuenta.
-- **Referencia:** el autor de la receta gastó 315 créditos (35 por bloque de 5 s en 720p) en un anuncio de 34 s, en Seedance 2.6 a través de Higgsfield, el 22/12/2026.
+- **Lo que gastamos nosotros en el mismo anuncio:** 114 créditos en Kling y 4.400 en Magnific, el 29/12/2026. Cada servicio tiene su moneda: un crédito no vale lo mismo que otro.
+- **Referencia:** el autor de la receta gastó 315 créditos (35 por bloque de 5 s en 720p) en un anuncio de 34 s, en Seedance 2.6 por Higgsfield, el 22/12/2026.
 
 ## Qué incluye el kit
 
-Este kit sirve para que hagas un anuncio con IA sin depender de un solo generador. Para eso, recibes:
+Este kit te sirve para hacer un anuncio con IA sin depender de un solo generador. Para eso, recibes:
 
 **Un programa (`anuncio.py`):**
 
 | Pieza | Para qué sirve | Comando |
 |---|---|---|
-| Revisión del plan | Encuentra un diálogo que no cabe en el tiempo, una escena sin sonido y un bloque equivocado | `confere` |
+| Revisión del plan | Encuentra diálogos que no caben en el tiempo, escenas sin sonido y bloques mal armados | `confere` |
 | Pedidos listos | Escribe el texto de cada imagen y clip en el formato de tu generador, y la lista de lo que hay que adjuntar | `pedidos` |
 | Cuenta del anuncio | Dice cuántos clips y segundos generar y cuánto cuesta con el precio que escribas | `custo` |
 | Imágenes por Codex | Hace personaje, lugar y escenas, sin rehacer lo que ya está listo | `quadros` |
 | Cámara por código | Anima las imágenes fijas, sin generador | `camera` |
-| Montaje | Encuentra el corte, iguala el volumen, pone voz, sonido, música y placa final | `monta` |
-| Cambio de marca | Copia el anuncio y enumera solo lo que hay que rehacer | `troca` |
+| Montaje | Encuentra el corte, iguala el volumen, pone voz, sonido, música y cartela final | `monta` |
+| Cambio de marca | Copia el anuncio y muestra solo lo que hay que rehacer | `troca` |
 
 **Y lo que viene incluido:**
 
@@ -70,7 +71,7 @@ Este kit sirve para que hagas un anuncio con IA sin depender de un solo generado
 - **[El anuncio del pan](exemplo/)**: el ejemplo completo, con plan, imágenes, sonidos y el video listo.
 - **[Plan en blanco](modelos/plano.json)** y **[ficha de marca](modelos/marca.json)**: para llenar.
 - **[Dos correos](modelos/emails.es.md)**: para ofrecer una muestra, sin promesa de venta.
-- **[Playbook](PLAYBOOK.es.md)**: cómo construir el sistema desde la carpeta vacía.
+- **[Playbook](PLAYBOOK.es.md)**: cómo construir el sistema a partir de una carpeta vacía.
 - **[18 pruebas](tests/)**: revisan si el programa funciona en tu computadora.
 
 ---
@@ -105,20 +106,20 @@ python3 anuncio.py monta exemplo --motor camera   # sale exemplo/anuncio-camera.
 Leyenda: 🧠 tú + IA · ⚙️ programa · 🎬 generador de video
 
 1. ⚙️ `python3 anuncio.py novo meu-anuncio`: crea la carpeta con el plan en blanco.
-2. 🧠 Llenar `meu-anuncio/plano.json`: personaje, lugar, bloques de dos escenas, diálogos y sonidos.
+2. 🧠 Llena `meu-anuncio/plano.json`: personaje, lugar, bloques de dos escenas, diálogos y sonidos.
 3. ⚙️ `python3 anuncio.py confere meu-anuncio`: señala de una vez todo lo que falta.
-4. 🧠 Poner la captura de pantalla del sitio y la foto del producto en `meu-anuncio/marca/`.
-5. ⚙️ `python3 anuncio.py pedidos meu-anuncio --motor kling`: escribe los pedidos de las imágenes y de los clips y `pedidos/LISTA-kling.md`. Sin generador, cambia `kling` por `camera` aquí y en el paso 11.
+4. 🧠 Pon la captura de pantalla del sitio web y la foto del producto en `meu-anuncio/marca/`.
+5. ⚙️ `python3 anuncio.py pedidos meu-anuncio --motor kling`: escribe los pedidos de las imágenes y de los clips, y la `pedidos/LISTA-kling.md`. Sin generador, cambia `kling` por `camera` aquí y en el paso 11.
 6. ⚙️ `python3 anuncio.py quadros meu-anuncio`: hace las imágenes por Codex. Sin Codex, pega los textos de `pedidos/1-imagens/` en tu generador de imágenes y guárdalas en `quadros/`, con los nombres de la lista.
-7. 🧠 Mirar imagen por imagen. Para rehacer una, borra el archivo y corre el comando de nuevo.
-8. Hacer los clips, por uno de estos caminos:
-   - 🎬 **Con generador:** `python3 anuncio.py custo meu-anuncio --motor kling --preco 1.5` muestra la cuenta, con el precio de un segundo que ves en la pantalla del servicio. Genera **un** clip, míralo y genera los demás. Guárdalos en `clipes/kling/`, con los nombres de la lista.
+7. 🧠 Revisa imagen por imagen. Para rehacer una, borra el archivo y corre el comando de nuevo.
+8. Haz los clips, por uno de estos caminos:
+   - 🎬 **Con generador:** `python3 anuncio.py custo meu-anuncio --motor kling --preco 1.5` muestra la cuenta, con el precio de un segundo que viste en la pantalla del servicio. Genera **un** clip, míralo y genera los demás. Guárdalos en `clipes/kling/`, con los nombres de la lista.
    - ⚙️ **Sin generador:** graba primero las voces (paso 9) y corre `python3 anuncio.py camera meu-anuncio`. La escena espera a que termine el diálogo.
-9. 🧠 Si el clip sale mudo, grabar los diálogos en `voz/` y poner los sonidos en `som/`.
+9. 🧠 Si el clip sale mudo, graba los diálogos en `voz/` y pon los sonidos en `som/`.
 10. ⚙️ `python3 anuncio.py motores`, en caso de duda: muestra si tu generador entrega voz y sonido.
 11. ⚙️ `python3 anuncio.py monta meu-anuncio --motor kling`: sale `meu-anuncio/anuncio-kling.mp4`.
-12. 🧠 Verlo sin sonido, después con sonido.
-13. ⚙️ Otra marca: `cp modelos/marca.json marca.json`, llenar, y `python3 anuncio.py troca meu-anuncio outro-anuncio --marca marca.json --motor kling`.
+12. 🧠 Mira el video sin sonido y después con sonido.
+13. ⚙️ Otra marca: `cp modelos/marca.json marca.json`, llénalo, y `python3 anuncio.py troca meu-anuncio outro-anuncio --marca marca.json --motor kling`.
 
 ## Origen
 

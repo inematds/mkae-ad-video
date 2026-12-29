@@ -1,0 +1,135 @@
+{
+  "nome": "O anúncio do pão",
+  "formato": "16:9",
+  "personagem": {
+    "nome": "Osvaldo",
+    "descricao": "Brasileiro de uns 50 anos, padeiro, corpo cheio, pele morena clara, bigode grisalho farto, cabelo curto grisalho com entradas, sobrancelhas grossas, olhos grandes e expressivos.",
+    "original": "O Osvaldo original usa camiseta branca e avental CINZA com farinha.",
+    "copia": "Cada cópia do Osvaldo é idêntica a ele, mas usa avental AMARELO vivo (#FACC15).",
+    "referencia": ""
+  },
+  "lugar": "Padaria de bairro brasileira, comum e um pouco apertada: balcão de vidro com pães, azulejo branco antigo, prateleira de madeira simples, forno industrial de inox no fundo, piso de cerâmica gasto, luz fria de teto, porta de rua com dia nublado.",
+  "visual": {
+    "camera": "comercial de TV filmado de verdade, lente 35mm, pele com poros e brilho natural, farinha e uso nos objetos, cor natural, grão de filme discreto.",
+    "proibido": "pôr do sol, raios de sol, brilho de lente, luz neon, pele lisa de plástico, padaria de luxo, pose simétrica de foto de banco de imagem."
+  },
+  "marca": {
+    "nome": "INEMA.CLUB",
+    "site": "inema.club",
+    "produto": "pão francês",
+    "imagem_site": "marca/site.jpg",
+    "imagem_produto": "marca/produto.jpg",
+    "cartela": {
+      "titulo": "INEMA.CLUB",
+      "linha": "O seu anúncio também cabe em uma tarde.",
+      "chamada": "Aprenda grátis, direto na internet",
+      "fundo": "#0c0c10",
+      "letra": "#FACC15",
+      "segundos": 3
+    }
+  },
+  "blocos": [
+    [
+      "01",
+      "02"
+    ],
+    [
+      "03",
+      "04"
+    ],
+    [
+      "05",
+      "06"
+    ],
+    [
+      "07",
+      "08"
+    ]
+  ],
+  "cenas": [
+    {
+      "id": "01",
+      "segundos": 4.6,
+      "camera": "aproxima",
+      "quadro": "Plano médio de frente. Osvaldo original atrás do balcão, segurando o celular de cabeça para baixo, com cara de quem não faz ideia do que está fazendo. Na parede atrás dele, a placa da padaria e um quadro-negro com o prazo.",
+      "textos": [
+        "PADARIA DO OSVALDO",
+        "ANÚNCIO DO PÃO: ATÉ AS 5"
+      ],
+      "acao": "Osvaldo vira o celular de um lado para o outro, sem achar a câmera, e suspira.",
+      "fala": "Anúncio do pão até as cinco. E eu nem sei ligar a câmera.",
+      "voz": "voz grave e cansada",
+      "som": "ventilador baixo e um suspiro"
+    },
+    {
+      "id": "02",
+      "segundos": 3.8,
+      "camera": "treme",
+      "quadro": "Plano mais fechado, câmera um pouco alta. Mãos de uma funcionária largam uma bandeja enorme de pães no balcão, e pães voam. Osvaldo original se encolhe com os olhos arregalados e a boca aberta, com farinha no ar.",
+      "acao": "A bandeja bate no balcão, os pães pulam e Osvaldo leva um susto.",
+      "fala": "Osvaldo! E o anúncio?",
+      "voz": "voz de mulher fora do quadro, apressada",
+      "som": "pancada forte de bandeja"
+    },
+    {
+      "id": "03",
+      "segundos": 4.2,
+      "camera": "aproxima",
+      "quadro": "Close em três quartos, visto por trás da tampa de um notebook velho apoiado em sacos de farinha. A luz amarela da tela ilumina o rosto do Osvaldo original, que passa do pânico ao espanto. Fundo escuro e desfocado.",
+      "acao": "A luz da tela cresce no rosto de Osvaldo, e ele se aproxima devagar.",
+      "fala": "Peraí. {{nome}}?",
+      "voz": "voz baixa, espantada",
+      "som": "clique de mouse e um acorde curto que sobe"
+    },
+    {
+      "id": "04",
+      "segundos": 1.8,
+      "camera": "aproxima",
+      "marca": "site",
+      "quadro": "Plano fechado e reto do notebook velho, com farinha na borda e no teclado. A página do site {{site}} ocupa a tela inteira, igual à imagem da marca. O dedo de Osvaldo está quase tocando a tecla.",
+      "acao": "O dedo cheio de farinha aperta a tecla uma vez.",
+      "som": "tecla seca e a música entra"
+    },
+    {
+      "id": "05",
+      "segundos": 4.2,
+      "camera": "esquerda",
+      "quadro": "Plano médio por cima do ombro do Osvaldo original, de avental cinza. Duas cópias idênticas de avental amarelo surgem: uma sobe por trás do balcão segurando uma câmera fotográfica, a outra entra pela esquerda com um notebook debaixo do braço. As duas sorriem, muito seguras de si.",
+      "acao": "As duas cópias aparecem de repente e assumem o trabalho.",
+      "fala": "A foto é comigo! Deixa a edição pra mim, bonitão.",
+      "voz": "duas vozes parecidas, animadas",
+      "som": "dois pulos cômicos"
+    },
+    {
+      "id": "06",
+      "segundos": 3.8,
+      "camera": "direita",
+      "quadro": "Plano médio de um relógio de ponto antigo na parede de azulejo, com um painel de cartões de ponto ao lado. Uma fila de quatro cópias de avental amarelo bate o ponto, todas com a mesma cara satisfeita. O Osvaldo original, de avental cinza, espia do canto com a mão na boca.",
+      "acao": "As cópias batem o ponto uma depois da outra, no mesmo ritmo, e Osvaldo acompanha com os olhos.",
+      "fala": "Ué. Todo mundo sou eu?",
+      "voz": "voz do Osvaldo, confusa",
+      "som": "três carimbos de relógio de ponto, no ritmo"
+    },
+    {
+      "id": "07",
+      "segundos": 4.0,
+      "camera": "aproxima",
+      "marca": "produto",
+      "quadro": "Plano por cima do ombro: as mãos de uma cópia seguram um celular que mostra na tela um vídeo bonito de {{produto}} abrindo com vapor. Atrás do celular, em foco, outra cópia de avental amarelo segura o {{produto}} de verdade e sorri com orgulho. Ao fundo, mais três cópias carregam luz e cesto.",
+      "acao": "A cópia parte o pão na frente do celular e o vapor sobe.",
+      "fala": "Gravando! Olha essa casquinha.",
+      "voz": "voz animada",
+      "som": "casca de pão quebrando"
+    },
+    {
+      "id": "08",
+      "segundos": 3.2,
+      "camera": "batida",
+      "quadro": "Foto de equipe dentro da padaria: o Osvaldo original, de avental cinza, no centro, de braços abertos e rindo, cercado por dez cópias de avental amarelo que comemoram. Uma nuvem de farinha explode no ar. O relógio da parede marca cinco horas em ponto.",
+      "acao": "Todos comemoram ao mesmo tempo e a farinha sobe.",
+      "fala": "Deu tempo!",
+      "voz": "grito de alegria do Osvaldo",
+      "som": "disparo de câmera e vibração do grupo"
+    }
+  ]
+}

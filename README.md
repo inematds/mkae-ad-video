@@ -36,7 +36,7 @@ Nunca gere vídeo, gaste crédito, use chave paga ou envie e-mail sem eu pedir.
 | `agnes` | Agnes | 3 a 20 s | uma | à parte | 8 clipes, 26 s |
 | `camera` | nenhum: câmera por código | livre | uma | à parte | nada para gerar |
 
-**Testado por nós de ponta a ponta: só o caminho `camera`.** Os outros seguem os limites publicados, com fonte e data em [motores.json](motores.json). Por isso, faça um clipe, olhe e só então faça os outros.
+**Testados por nós de ponta a ponta, em 29/12/2026:** `kling` (114 créditos, 4 clipes sem som, mais a cena do site por código), `minimax` pelo Magnific (4.400 créditos, 8 clipes com voz) e `camera` (nada). Os outros seguem os limites publicados, com fonte e data em [motores.json](motores.json). Em qualquer um, faça um clipe, olhe e só então faça os outros.
 
 ## Quanto custa
 
@@ -45,6 +45,7 @@ O guia e o kit são gratuitos. O que pode custar é o gerador de vídeo que voc�
 - **⚙️ Programa, sem cobrança:** conferir o plano, escrever os pedidos, fazer a conta, animar por código e montar.
 - **🧠 IA por assinatura:** as imagens saem pelo Codex e gastam a cota do seu plano do ChatGPT. Dá para usar outro gerador de imagem.
 - **🔌 Gerador de vídeo:** você usa no site do serviço, com a sua conta. Confira o preço no site oficial. O kit não chama gerador sozinho.
+- **O que nós gastamos no mesmo anúncio:** 114 créditos no Kling e 4.400 no Magnific, em 29/12/2026. Cada serviço tem a sua moeda: um crédito não vale o mesmo que o outro.
 - **Referência:** o autor da receita gastou 315 créditos (35 por bloco de 5 s em 720p) num anúncio de 34 s, no Seedance 2.6 pelo Higgsfield, em 22/12/2026.
 
 ## O que vem no kit

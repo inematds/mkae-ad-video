@@ -32,10 +32,10 @@
     "entrada": "referencias",
     "refs_max": 3,
     "idioma": "pt",
-    "avisos": ["A voz em português saiu com sotaque e palavra trocada nos nossos testes anteriores: use a boca do clipe e troque a voz na montagem.", "Escreva o pedido inteiro em português para a boca articular a frase certa.", "O arquivo fica no site por 24 horas: baixe na hora."],
+    "avisos": ["A voz em português saiu com sotaque e palavra trocada nos nossos testes anteriores: use a boca do clipe e troque a voz na montagem.", "Escreva o pedido inteiro em português para a boca articular a frase certa.", "O arquivo fica no site por 24 horas: baixe na hora.", "Medido em 720p: 6 créditos por segundo sem som e 9 com som.", "Conta sem assinatura gera um clipe por vez e sai com a marca do Kling.", "Pela linha de comando, a imagem se chama 图片1, 图片2: troque \"Imagem 1\" por \"图片1\" no pedido."],
     "fonte": "guia do Kling e lista de modelos da conta, capturados em 09/10/2026",
     "conferido_em": "2026-10-09",
-    "testado": "não neste kit. A regra da voz vem de testes nossos em outro projeto."
+    "testado": "sim, em 29/12/2026: 4 clipes, 19 s, 114 créditos, sem som. Os dois cortes medidos vieram a menos de 0,1 s do ponto pedido."
   },
   "veo": {
     "nome": "Veo 3.1",
@@ -53,17 +53,17 @@
   },
   "minimax": {
     "nome": "MiniMax H3 (Hailuo)",
-    "onde": "hailuoai.video e serviços que oferecem o modelo",
+    "onde": "Magnific, hailuoai.video e outros serviços que oferecem o modelo",
     "corte_interno": false,
     "som": "nativo",
     "duracoes": {"min": 5, "max": 15},
     "entrada": "quadro",
     "refs_max": 1,
     "idioma": "pt",
-    "avisos": ["Os serviços divergem no mínimo (4 ou 5 segundos) e na resolução. Confira na tela antes de gerar."],
-    "fonte": "páginas de revendedores (WaveSpeed, Atlas Cloud, APIYI); documentação oficial não localizada",
+    "avisos": ["Os serviços divergem no mínimo (4 ou 5 segundos) e na resolução. Confira na tela antes de gerar.", "A fala pode durar mais que o plano: assista, ajuste os segundos da cena em plano.json e monte de novo.", "Medido no Magnific, em 2K: 550 créditos por clipe de 5 segundos, com voz e som."],
+    "fonte": "tela do Magnific (29/12/2026) e páginas de revendedores; documentação oficial não localizada",
     "conferido_em": "2026-12-29",
-    "testado": "não neste kit"
+    "testado": "sim, em 29/12/2026, pelo Magnific: 8 clipes de 5 s, 4.400 créditos, 7 falas em português, todas certas."
   },
   "wan": {
     "nome": "Wan 2.6",
