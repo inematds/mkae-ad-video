@@ -1,0 +1,8 @@
+{
+  "nome": "Nome da marca",
+  "site": "site-da-marca.com.br",
+  "produto": "o produto dela",
+  "imagem_site": "marca/site.jpg",
+  "imagem_produto": "marca/produto.jpg",
+  "cartela": {"titulo": "{{nome}}", "linha": "A promessa em uma frase.", "chamada": "{{site}}", "fundo": "#0c0c10", "letra": "#FACC15", "segundos": 3}
+}

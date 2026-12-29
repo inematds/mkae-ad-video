@@ -1,0 +1,7 @@
+__pycache__/
+.montagem/
+*.codex.log
+exemplo/pedidos/
+exemplo/clipes/
+exemplo/.gerar.sh
+exemplo/vozes.sh

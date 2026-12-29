@@ -1,0 +1,115 @@
+{
+  "nome": "Meu anúncio",
+  "formato": "16:9",
+  "personagem": {
+    "nome": "TROCAR: nome do personagem",
+    "descricao": "TROCAR: idade, corpo, cabelo, rosto. Personagem inventado, ou pessoa que autorizou.",
+    "original": "TROCAR: a roupa que diz quem é ele.",
+    "copia": "",
+    "referencia": ""
+  },
+  "lugar": "TROCAR: um lugar comum, com móveis, piso e luz.",
+  "visual": {
+    "camera": "comercial de TV filmado de verdade, lente 35mm, pele com poros, objetos com marca de uso, cor natural, grão de filme discreto.",
+    "proibido": "pôr do sol, raios de sol, brilho de lente, luz neon, pele lisa de plástico, pose de banco de imagem."
+  },
+  "marca": {
+    "nome": "TROCAR: a marca",
+    "site": "TROCAR: endereço do site",
+    "produto": "TROCAR: o produto",
+    "imagem_site": "marca/site.jpg",
+    "imagem_produto": "marca/produto.jpg",
+    "cartela": {
+      "titulo": "{{nome}}",
+      "linha": "TROCAR: a promessa em uma frase",
+      "chamada": "{{site}}",
+      "fundo": "#0c0c10",
+      "letra": "#FACC15",
+      "segundos": 3
+    }
+  },
+  "blocos": [
+    [
+      "01",
+      "02"
+    ],
+    [
+      "03",
+      "04"
+    ],
+    [
+      "05",
+      "06"
+    ]
+  ],
+  "cenas": [
+    {
+      "id": "01",
+      "segundos": 2.5,
+      "camera": "aproxima",
+      "quadro": "TROCAR: o problema, com um objeto que mostra a profissão. O que a câmera vê, parado.",
+      "textos": [],
+      "acao": "TROCAR: o que se mexe, uma ação só.",
+      "fala": "",
+      "voz": "",
+      "som": "TROCAR: um som ligado à ação"
+    },
+    {
+      "id": "02",
+      "segundos": 2.5,
+      "camera": "aproxima",
+      "quadro": "TROCAR: o problema piora de repente. O que a câmera vê, parado.",
+      "textos": [],
+      "acao": "TROCAR: o que se mexe, uma ação só.",
+      "fala": "",
+      "voz": "",
+      "som": "TROCAR: um som ligado à ação"
+    },
+    {
+      "id": "03",
+      "segundos": 2.5,
+      "camera": "aproxima",
+      "quadro": "TROCAR: a pessoa descobre a saída. O que a câmera vê, parado.",
+      "textos": [],
+      "acao": "TROCAR: o que se mexe, uma ação só.",
+      "fala": "",
+      "voz": "",
+      "som": "TROCAR: um som ligado à ação"
+    },
+    {
+      "id": "04",
+      "segundos": 2.5,
+      "camera": "aproxima",
+      "quadro": "TROCAR: o site da marca na tela. O que a câmera vê, parado.",
+      "textos": [],
+      "acao": "TROCAR: o que se mexe, uma ação só.",
+      "fala": "",
+      "voz": "",
+      "som": "TROCAR: um som ligado à ação",
+      "marca": "site"
+    },
+    {
+      "id": "05",
+      "segundos": 2.5,
+      "camera": "aproxima",
+      "quadro": "TROCAR: o produto em uso. O que a câmera vê, parado.",
+      "textos": [],
+      "acao": "TROCAR: o que se mexe, uma ação só.",
+      "fala": "",
+      "voz": "",
+      "som": "TROCAR: um som ligado à ação",
+      "marca": "produto"
+    },
+    {
+      "id": "06",
+      "segundos": 2.5,
+      "camera": "aproxima",
+      "quadro": "TROCAR: o fim feliz, com todo mundo. O que a câmera vê, parado.",
+      "textos": [],
+      "acao": "TROCAR: o que se mexe, uma ação só.",
+      "fala": "",
+      "voz": "",
+      "som": "TROCAR: um som ligado à ação"
+    }
+  ]
+}

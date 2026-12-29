@@ -1,0 +1,164 @@
+# Playbook — Anuncio en Bloques, de la carpeta vacía al video listo
+
+[README](README.es.md) · [Guia](https://inematds.github.io/mkae-ad-video/guia/es/)
+
+## 1. Qué vas a construir
+
+Un programa que guarda tu anuncio en un solo archivo y escribe los pedidos para el generador de video que tengas. Si cambias de generador, el archivo del anuncio no cambia. Al final sale un MP4 editado, con el volumen correcto y tu marca.
+
+```
+plano.json (a piada)  ─┐
+                       ├─► pedidos ─► imagens paradas ─► clipes ─► montagem ─► anuncio-<motor>.mp4
+motores.json (gerador) ┘                    │                          ▲
+                                            └─► câmera por código ─────┘   (sem gerador)
+```
+
+## 2. Antes de empezar
+
+- **Necesitas:** Python 3.9 o más nuevo, ffmpeg y Claude Code o Codex. Probado en Linux, con Python 3.12, el 29/12/2026.
+- **Costo:** el camino sin generador de video no cobra nada; las imágenes gastan la cuota de tu plan de ChatGPT. Con generador, mira el precio en el sitio oficial.
+
+## 3. El árbol final
+
+```
+mkae-ad-video/
+├── anuncio.py            o programa: 9 comandos, só biblioteca padrão
+├── motores.json          uma ficha por gerador de vídeo
+├── modelos/              plano em branco, ficha de marca e e-mails
+├── exemplo/              o anúncio do pão
+│   ├── plano.json        personagem, lugar, marca, blocos e cenas
+│   ├── quadros/          as imagens paradas
+│   ├── voz/  som/        as falas e os sons
+│   ├── marca/            print do site e foto do produto
+│   └── anuncio-camera.mp4
+└── tests/test_anuncio.py 16 testes
+```
+
+## 4. Pasos
+
+### Paso 1 — Bajar el kit y comprobar que funciona · ⚙️
+
+```bash
+git clone https://github.com/inematds/mkae-ad-video && cd mkae-ad-video
+python3 -m unittest discover -s tests
+```
+
+**Verificación:** la última línea dice `OK` y la anterior, `Ran 16 tests`. Sin ffmpeg, se saltan 5 pruebas: instálalo y vuelve a ejecutar.
+
+### Paso 2 — Entender la separación · 🧠
+
+El sistema tiene una sola idea: **el plan nunca menciona un generador**. Todo lo que cambia de uno a otro cabe en seis campos de la ficha:
+
+```json
+"kling": {
+  "nome": "Kling 3.0 Omni",
+  "corte_interno": true,
+  "som": "boca",
+  "duracoes": {"min": 3, "max": 15},
+  "entrada": "referencias",
+  "idioma": "pt"
+}
+```
+
+- `corte_interno`: ¿el generador hace dos escenas en un solo clip? Si no, cada escena se convierte en un clip.
+- `som`: la voz viene en el clip (`nativo`), solo la boca (`boca`) o nada (`nao`).
+- `entrada`: la imagen es referencia (`referencias`) o es el primer cuadro (`quadro`).
+
+**Verificación:** `python3 anuncio.py motores` → lista de 7 opciones, cada una con la línea `testado`.
+
+### Paso 3 — Escribir el plan · 🧠 + 🤖
+
+```bash
+python3 anuncio.py novo meu-anuncio
+```
+
+Pedido para Claude Code o Codex:
+
+```
+Completa meu-anuncio/plano.json. Usa exemplo/plano.json como molde de formato, no de historia.
+Mi negocio: [lo que haces]. Lo que sale mal: [el problema]. Lo que lo resuelve: [tu oferta].
+Reglas: 3 o 4 bloques de dos escenas; cada escena de 2 a 3,5 segundos y una sola acción; una frase corta por escena, o ninguna;
+un sonido ligado a la acción; un objeto que muestre la profesión; un lugar común, sin lujo. La marca entra en una escena con el sitio y en otra con el producto.
+Personaje inventado. Antes de guardar, muéstrame las escenas en una tabla y espera mi sí.
+Después ejecuta: python3 anuncio.py confere meu-anuncio
+Háblame en español latinoamericano; el programa escribe en portugués.
+```
+
+**Verificación:** `python3 anuncio.py confere meu-anuncio` → `Plano certo: …` (Plan correcto). Si falta algo, lo lista todo de una vez.
+
+### Paso 4 — Hacer las imágenes · 🤖
+
+Pon la captura del sitio y la foto del producto en `meu-anuncio/marca/`, con los nombres que están en el plan. Después:
+
+```bash
+python3 anuncio.py quadros meu-anuncio
+```
+
+Sin Codex, ejecuta `python3 anuncio.py pedidos meu-anuncio` y pega los textos de `pedidos/1-imagens/` en tu generador de imágenes. La lista dice qué adjuntar y con qué nombre guardar.
+
+**Verificación:** `ls meu-anuncio/quadros` → `personagem`, `lugar` y una imagen por escena. Míralas una por una: rostro, ropa y texto escrito. Para rehacer una, borra el archivo y ejecuta de nuevo.
+
+### Paso 5 — Los clips · 🧠 + 🎬
+
+**Con generador:**
+
+```bash
+python3 anuncio.py custo meu-anuncio --motor veo --preco 0.40
+python3 anuncio.py pedidos meu-anuncio --motor veo
+```
+
+El `0.40` es solo un ejemplo: escribe el precio por segundo que aparece en tu servicio. Abre `pedidos/LISTA-veo.md`, genera **un** clip, míralo y solo entonces genera los demás.
+
+**Verificación:** los archivos de `meu-anuncio/clipes/veo/` tienen los nombres de la lista.
+
+**Sin generador:**
+
+```bash
+python3 anuncio.py camera meu-anuncio
+```
+
+**Verificación:** una línea por escena, con la duración y el movimiento.
+
+### Paso 6 — Voz y sonido · 🧠
+
+Una frase por archivo: `voz/cena-01.wav`. Un sonido por escena: `som/cena-01.wav`. La música es `som/musica.wav`. También acepta mp3, m4a, ogg y flac. Si tu generador ya entrega voz y sonido, salta este paso. En el ejemplo, `exemplo/sons.py` crea los sonidos mediante cálculos.
+
+### Paso 7 — Editar · ⚙️
+
+```bash
+python3 anuncio.py monta meu-anuncio --motor camera
+```
+
+Lo que hace, en orden: busca el corte real cerca del punto pedido, corta cada escena, iguala el volumen de cada tramo, los une con la placa final, pone la música debajo y ajusta el volumen final a −14 LUFS (la medida de volumen que se usa en video).
+
+**Verificación:** `Anúncio pronto: … volume -14.0 LUFS` (Anuncio listo), con una diferencia de hasta 1,5. Lee las líneas que empiezan con `olhe:` (revisa).
+
+### Paso 8 — Cambiar la marca · 🧠 + ⚙️
+
+```bash
+cp modelos/marca.json marca-nova.json      # preencha
+python3 anuncio.py troca meu-anuncio anuncio-cliente --marca marca-nova.json --motor veo
+```
+
+**Verificación:** la línea `Refazer só:` (Rehacer solo) menciona únicamente las escenas con la marca y la placa final.
+
+## 5. Programación y monitoreo
+
+No hay nada programado, a propósito: cada clip puede costar dinero y cada imagen necesita el ojo de una persona. El programa termina con código 0 cuando salió bien y 1 cuando se detuvo, con el motivo en pantalla.
+
+## 6. Cuando algo sale mal
+
+| Lo que aparece | Qué hacer |
+|---|---|
+| `palavras em … s não cabem na boca` (las palabras no caben en la boca en esos segundos) | Acorta la frase o aumenta los segundos de la escena |
+| `não achei o corte; usei o ponto pedido` (no encontré el corte; usé el punto pedido) | El generador hizo una transición suave. Mira el tramo; si quedó mal, genera con una escena por clip |
+| `a fala vai ser cortada` (la frase se va a cortar) | La frase es más larga que el clip. Grábala más rápido o genera un clip más largo |
+| `FALTA a imagem de referência marca/site.jpg` (FALTA la imagen de referencia) | Pon la captura del sitio con ese nombre en la carpeta `marca/` |
+| El rostro cambia entre escenas | Revisa que la imagen del personaje se haya adjuntado en primer lugar |
+| El generador rechaza el pedido | Lee los avisos de la ficha en `motores.json`; algunos solo aceptan inglés |
+
+## 7. Próximos pasos
+
+- **Otro generador:** copia una ficha en `motores.json` y complétala. Pedido para la IA: `Lee el comienzo de motores.json y la página oficial del generador [NOMBRE]. Agrega su ficha, con la fuente y la fecha. Lo que no encuentres en la página, pregúntamelo. Ejecuta las pruebas. Háblame en español latinoamericano; el programa escribe en portugués.`
+- **Video vertical:** cambia `"formato"` a `"9:16"` antes de hacer las imágenes.
+- **Gesto sin generador:** agrega `"quadro_b"` a una escena, con la misma imagen un instante después.
