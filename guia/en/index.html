@@ -723,7 +723,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <div class="lado"><h3>The generators side by side</h3>
 <div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Generator</th><th>Clip length</th><th>Scenes per clip</th><th>Voice and sound</th><th>In our example</th></tr></thead><tbody>
 <tr><th>Seedance 2.6</th><td data-c="Clip length">4 to 30 s</td><td data-c="Scenes per clip">two</td><td data-c="Voice and sound">in the clip</td><td data-c="In our example">4 clips, 24 s</td></tr>
-<tr><th>Kling 3.0 Omni</th><td data-c="Clip length">3 to 15 s</td><td data-c="Scenes per clip">two</td><td data-c="Voice and sound">lips in clip, voice apart</td><td data-c="In our example">4 clips, 24 s</td></tr>
+<tr><th>Kling 3.0 Omni</th><td data-c="Clip length">3 to 15 s</td><td data-c="Scenes per clip">two</td><td data-c="Voice and sound">lip movement in the clip, voice added separately</td><td data-c="In our example">4 clips, 24 s</td></tr>
 <tr><th>Veo 3.1</th><td data-c="Clip length">8 s</td><td data-c="Scenes per clip">one</td><td data-c="Voice and sound">in the clip</td><td data-c="In our example">8 clips, 64 s</td></tr>
 <tr><th>MiniMax H3</th><td data-c="Clip length">5 to 15 s</td><td data-c="Scenes per clip">one</td><td data-c="Voice and sound">in the clip</td><td data-c="In our example">8 clips, 40 s</td></tr>
 <tr><th>Wan 2.6</th><td data-c="Clip length">5, 10, or 15 s</td><td data-c="Scenes per clip">one</td><td data-c="Voice and sound">in the clip</td><td data-c="In our example">8 clips, 40 s</td></tr>
@@ -739,7 +739,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 
 <section id="importantes"><div class="wrap">
 <p class="kicker">Key questions</p>
-<h2>Two doubts before you generate</h2>
+<h2>Two questions before you generate</h2>
 <div class="questao">
 <h3 class="q-tit"><span class="qn">1</span>How do you avoid that AI look?</h3>
 <p class="sub">Ask for an ordinary place. The author of the recipe first asked for a "movie-style commercial" and got a glass building, a sunset, and smooth skin. They redid it with a dull office, and the joke showed up.</p>
@@ -794,12 +794,12 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </div>
 <div class="cu-t"><table>
 <tr><th>Step</th><th>Who does it</th><th>What it uses</th><th>Where to change the model</th></tr>
-<tr><td data-l="Etapa">Write the plan</td><td data-l="Quem faz">🧠 Claude Code or Codex, with you</td><td data-l="O que gasta">subscription quota</td><td data-l="Onde se troca o modelo">the model in your open session</td></tr>
-<tr><td data-l="Etapa">Write the prompts and do the math</td><td data-l="Quem faz">⚙️ the program</td><td data-l="O que gasta">nothing</td><td data-l="Onde se troca o modelo"><code>INEMA_VIDEO_MOTOR</code> picks the generator</td></tr>
-<tr><td data-l="Etapa">Make the images</td><td data-l="Quem faz">🧠 Codex</td><td data-l="O que gasta">subscription quota</td><td data-l="Onde se troca o modelo"><code>ANUNCIO_CODEX_ARGS</code> or your Codex settings</td></tr>
-<tr><td data-l="Etapa">Generate the clips</td><td data-l="Quem faz">🔌 the generator you choose</td><td data-l="O que gasta">service credits</td><td data-l="Onde se troca o modelo">on the service's screen</td></tr>
-<tr><td data-l="Etapa">Animate without a generator</td><td data-l="Quem faz">⚙️ the program</td><td data-l="O que gasta">nothing</td><td data-l="Onde se troca o modelo">no model used</td></tr>
-<tr><td data-l="Etapa">Edit the ad</td><td data-l="Quem faz">⚙️ the program</td><td data-l="O que gasta">nothing</td><td data-l="Onde se troca o modelo">no model used</td></tr>
+<tr><td data-l="Step">Write the plan</td><td data-l="Who does it">🧠 Claude Code or Codex, with you</td><td data-l="What it uses">subscription quota</td><td data-l="Where to change the model">the model in your open session</td></tr>
+<tr><td data-l="Step">Write the prompts and do the math</td><td data-l="Who does it">⚙️ the program</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model"><code>INEMA_VIDEO_MOTOR</code> picks the generator</td></tr>
+<tr><td data-l="Step">Make the images</td><td data-l="Who does it">🧠 Codex</td><td data-l="What it uses">subscription quota</td><td data-l="Where to change the model"><code>ANUNCIO_CODEX_ARGS</code> or your Codex settings</td></tr>
+<tr><td data-l="Step">Generate the clips</td><td data-l="Who does it">🔌 the generator you choose</td><td data-l="What it uses">service credits</td><td data-l="Where to change the model">on the service's screen</td></tr>
+<tr><td data-l="Step">Animate without a generator</td><td data-l="Who does it">⚙️ the program</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
+<tr><td data-l="Step">Edit the ad</td><td data-l="Who does it">⚙️ the program</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
 </table></div>
 <p class="cu-n">The names in code font in the table are optional settings, meant for your AI. You don't need to touch them.</p>
 <p class="cu-n"><b>The recipe author's bill</b>, on Seedance 2.6 through Higgsfield, on December 22, 2026: 35 credits per 5-second block at 720p. That was 210 credits for the first version and 105 for the fixes, <b>315 total</b> for a 34-second ad. Each two-scene block took about 13 minutes. The service's manual said 40 credits per block, and the screen charged 35: go by what's on the screen.</p>
@@ -858,7 +858,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <li><div><strong>Blank plan</strong><span>six scenes, each with a tip on what to write.</span></div></li>
 <li><div><strong>Emails to offer a sample</strong><span>two short templates, with no promise of sales.</span></div></li>
 <li><div><strong>Playbook</strong><span>how to build the system from scratch, from empty folder to video.</span></div></li>
-<li><div><strong>17 automated tests</strong><span>check that the program works on your computer.</span></div></li>
+<li><div><strong>18 automated tests</strong><span>check that the program works on your computer.</span></div></li>
 </ul>
 </div>
 </div>
@@ -883,7 +883,7 @@ Once I say yes, download the kit, run the tests and show me the result.
 Then ask me, one thing at a time: what my business is, what goes wrong in its daily routine, which video generator I have (or none) and the ad format.
 Give me 3 joke ideas in blocks of two scenes. I pick one, and you fill in plano.json and run the check.
 Make the images and show them to me one by one before moving on.
-If I have a generator, tell me how many clips and seconds there are, wait for me to see the price and write the prompts. Start with just one clip.
+If I have a generator, tell me how many clips and seconds there are, wait for me to check the price, then write the prompts. Start with just one clip.
 Never generate video, spend credits, use a paid key or send email unless I ask you to.</pre>
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
@@ -914,7 +914,7 @@ Never generate video, spend credits, use a paid key or send email unless I ask y
 <p class="kicker">Measured</p>
 <h2>What actually ran here</h2>
 <div class="numeros">
-<div class="numero"><b>17 of 17</b><span>kit tests passing on December 29, 2026, including one that finds an early cut and one that swaps the brand.</span></div>
+<div class="numero"><b>18 of 18</b><span>kit tests passing on December 29, 2026, including one that finds an early cut and one that swaps the brand.</span></div>
 <div class="numero"><b>27.6 s</b><span>is the length of the sample ad, made with still images and a camera controlled by code.</span></div>
 <div class="numero"><b>−14 LUFS</b><span>is the final volume the edit aims for, the same one the recipe's author used. LUFS is the unit for video loudness.</span></div>
 <div class="numero"><b>0</b><span>video generator credits spent on the example.</span></div>

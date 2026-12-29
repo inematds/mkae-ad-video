@@ -31,7 +31,7 @@ mkae-ad-video/
 │   ├── voz/  som/        los diálogos y los sonidos
 │   ├── marca/            captura del sitio y foto del producto
 │   └── anuncio-camera.mp4
-└── tests/test_anuncio.py 17 pruebas
+└── tests/test_anuncio.py 18 pruebas
 ```
 
 ## 4. Pasos
@@ -43,7 +43,7 @@ git clone https://github.com/inematds/mkae-ad-video && cd mkae-ad-video
 python3 -m unittest discover -s tests
 ```
 
-**Verificación:** la última línea dice `OK` y la anterior, `Ran 17 tests`. Sin ffmpeg, se saltan 5 pruebas: instálalo y vuelve a ejecutar.
+**Verificación:** la última línea dice `OK` y la anterior, `Ran 18 tests`. Sin ffmpeg, se saltan 5 pruebas: instálalo y vuelve a ejecutar.
 
 ### Paso 2 — Entender la separación · 🧠
 

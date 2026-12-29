@@ -5,6 +5,7 @@
     "som": "nativo = usa a voz e o som que vêm no clipe; boca = pede a fala para a boca mexer, mas troca a voz na montagem; nao = clipe mudo, voz e som entram na montagem",
     "duracoes": "lista de segundos aceitos, ou min e max",
     "entrada": "referencias = personagem + cenas como referência; quadro = a cena parada é o primeiro quadro do clipe; nenhuma = não usa gerador",
+    "refs_max": "quantas imagens aceita por clipe; duas cenas num clipe pedem 3 (personagem e as duas cenas)",
     "idioma": "idioma em que o pedido funciona melhor; a fala entre aspas fica sempre em português",
     "testado": "o que nós rodamos de verdade neste kit"
   },

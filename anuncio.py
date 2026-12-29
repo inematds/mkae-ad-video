@@ -32,6 +32,7 @@ CAMERAS = {"aproxima", "afasta", "direita", "esquerda", "sobe", "desce", "batida
 MARCAS = {"site", "produto"}
 SOBRA = 1.3  # o autor da receita gerou 9 blocos para usar 7
 FPS = 30
+CAMPOS_MOTOR = ("nome", "onde", "corte_interno", "som", "duracoes", "entrada", "refs_max", "idioma", "avisos", "fonte", "conferido_em", "testado")
 
 
 class Erro(Exception):
@@ -58,6 +59,9 @@ def motor(nome):
     todos = motores()
     if nome not in todos:
         raise Erro(f"Não conheço o motor '{nome}'. Tem: {', '.join(todos)}. Outro gerador? Acrescente uma ficha em motores.json.")
+    faltam = [c for c in CAMPOS_MOTOR if c not in todos[nome]]
+    if faltam:
+        raise Erro(f"A ficha '{nome}' em motores.json não tem: {', '.join(faltam)}. O que cada campo quer dizer está no começo do arquivo.")
     return nome, todos[nome]
 
 
@@ -159,7 +163,7 @@ def duracao(m, precisa):
 
 def cabe_bloco(m):
     """Duas cenas num clipe pedem 3 imagens: o personagem e as duas cenas."""
-    return m["entrada"] != "referencias" or m["refs_max"] >= 3
+    return m["corte_interno"] and (m["entrada"] != "referencias" or m["refs_max"] >= 3)
 
 
 def refs_clipe(m, cenas):
@@ -174,7 +178,7 @@ def clipes(p, m):
     saida = []
     for n, b in enumerate(p["blocos"], 1):
         cenas = [por_id[i] for i in b]
-        if m["corte_interno"] and len(cenas) == 2 and cabe_bloco(m):
+        if len(cenas) == 2 and cabe_bloco(m):
             saida.append((f"bloco-{n}", cenas, duracao(m, sum(c["segundos"] for c in cenas))))
         else:
             saida += [(f"cena-{c['id']}", [c], duracao(m, c["segundos"])) for c in cenas]
@@ -673,11 +677,12 @@ def cmd_novo(a):
 
 
 def cmd_motores(a):
-    for k, m in motores().items():
+    for k in motores():
+        _, m = motor(k)
         d = m["duracoes"]
         dur = "/".join(map(str, d)) if isinstance(d, list) else f"{d['min']} a {d['max']}"
         som = {"nativo": "voz e som no clipe", "boca": "boca no clipe, voz à parte", "nao": "voz e som à parte"}[m["som"]]
-        print(f"{k:9} {m['nome']}\n          {dur} s · {'2 cenas por clipe' if m['corte_interno'] else '1 cena por clipe'} · {som}\n          testado: {m['testado']}")
+        print(f"{k:9} {m['nome']}\n          {dur} s · {'2 cenas por clipe' if cabe_bloco(m) else '1 cena por clipe'} · {som}\n          testado: {m['testado']}")
 
 
 def cmd_confere(a):

@@ -70,7 +70,7 @@ Este kit serve para você fazer um anúncio com IA sem depender de um gerador s�
 - **[Plano em branco](modelos/plano.json)** e **[ficha de marca](modelos/marca.json)**: para preencher.
 - **[Dois e-mails](modelos/emails.md)**: para oferecer uma amostra, sem promessa de venda.
 - **[Playbook](PLAYBOOK.md)**: como construir o sistema da pasta vazia.
-- **[17 testes](tests/)**: conferem se o programa funciona no seu computador.
+- **[18 testes](tests/)**: conferem se o programa funciona no seu computador.
 
 ---
 
@@ -80,7 +80,7 @@ Python 3.9+ (só biblioteca padrão) e ffmpeg. O Codex CLI é opcional, para o c
 
 ```bash
 git clone https://github.com/inematds/mkae-ad-video && cd mkae-ad-video
-python3 -m unittest discover -s tests     # 17 testes, sem internet e sem chave
+python3 -m unittest discover -s tests     # 18 testes, sem internet e sem chave
 python3 anuncio.py motores
 python3 anuncio.py confere exemplo
 ```

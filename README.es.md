@@ -10,7 +10,7 @@ Quieres un anuncio de comedia para tu negocio sin suscribirte a otro servicio so
 
 ## 📖 Guía de uso
 
-Guía completa, con el ejemplo listo: **https://inematds.github.io/mkae-ad-video/guia/es/** · Construir desde cero: **[PLAYBOOK.md](PLAYBOOK.es.md)**
+Guía completa, con el ejemplo listo: **https://inematds.github.io/mkae-ad-video/guia/es/** · Construir desde cero: **[PLAYBOOK.es.md](PLAYBOOK.es.md)**
 
 ## Pídele a tu IA que lo haga contigo
 
@@ -69,9 +69,9 @@ Este kit sirve para que hagas un anuncio con IA sin depender de un solo generado
 - **[Fichas de los generadores](motores.json)**: duración, corte, sonido, cuidados, fuente y fecha de cada uno.
 - **[El anuncio del pan](exemplo/)**: el ejemplo completo, con plan, imágenes, sonidos y el video listo.
 - **[Plan en blanco](modelos/plano.json)** y **[ficha de marca](modelos/marca.json)**: para llenar.
-- **[Dos correos](modelos/emails.md)**: para ofrecer una muestra, sin promesa de venta.
+- **[Dos correos](modelos/emails.es.md)**: para ofrecer una muestra, sin promesa de venta.
 - **[Playbook](PLAYBOOK.es.md)**: cómo construir el sistema desde la carpeta vacía.
-- **[17 pruebas](tests/)**: revisan si el programa funciona en tu computadora.
+- **[18 pruebas](tests/)**: revisan si el programa funciona en tu computadora.
 
 ---
 
@@ -81,7 +81,7 @@ Python 3.9+ (solo biblioteca estándar) y ffmpeg. Codex CLI es opcional, para el
 
 ```bash
 git clone https://github.com/inematds/mkae-ad-video && cd mkae-ad-video
-python3 -m unittest discover -s tests     # 17 pruebas, sin internet y sin clave
+python3 -m unittest discover -s tests     # 18 pruebas, sin internet y sin clave
 python3 anuncio.py motores
 python3 anuncio.py confere exemplo
 ```

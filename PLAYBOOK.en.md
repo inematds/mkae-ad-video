@@ -15,7 +15,7 @@ motores.json (generator)   ─┘                    │                      �
 
 ## 2. Before you start
 
-- **You need:** Python 3.9 or newer, ffmpeg, and Claude Code or Codex. Tested on Linux, with Python 3.12, on 29/12/2026.
+- **You need:** Python 3.9 or newer, ffmpeg, and Claude Code or Codex. Tested on Linux, with Python 3.12, on December 29, 2026.
 - **Cost:** the path without a video generator charges nothing; images use your ChatGPT plan's quota. With a generator, check the price on the official site.
 
 ## 3. The final tree
@@ -31,7 +31,7 @@ mkae-ad-video/
 │   ├── voz/  som/        the lines and the sounds
 │   ├── marca/            website screenshot and product photo
 │   └── anuncio-camera.mp4
-└── tests/test_anuncio.py 17 tests
+└── tests/test_anuncio.py 18 tests
 ```
 
 ## 4. Steps
@@ -43,7 +43,7 @@ git clone https://github.com/inematds/mkae-ad-video && cd mkae-ad-video
 python3 -m unittest discover -s tests
 ```
 
-**Check:** the last line says `OK` and the one before it, `Ran 17 tests`. Without ffmpeg, 5 tests are skipped: install it and run again.
+**Check:** the last line says `OK` and the one before it, `Ran 18 tests`. Without ffmpeg, 5 tests are skipped: install it and run again.
 
 ### Step 2 — Understand the separation · 🧠
 

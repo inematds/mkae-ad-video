@@ -117,6 +117,24 @@ class Motores(Base):
             self.assertEqual({len(A.refs_clipe(m, c)) for _, c, _ in cl}, {imgs})
             self.assertEqual("Imagem 1 é QUEM" in A.pedido_clipe(p, m, *cl[0][1:]), imgs > 1)
 
+    def test_ficha_incompleta_diz_o_que_falta(self):
+        kit = self.t / "kit"
+        shutil.copytree(RAIZ, kit, ignore=shutil.ignore_patterns(".git", "guia", "exemplo", "handoffs", "capa"))
+        d = json.loads((kit / "motores.json").read_text())
+        d["kling"].pop("refs_max")
+        d["seedance"]["refs_max"] = 2
+        (kit / "motores.json").write_text(json.dumps(d))
+
+        def roda(*a):
+            r = subprocess.run([sys.executable, str(kit / "anuncio.py"), *map(str, a)], capture_output=True, text=True)
+            return r.returncode, r.stdout + r.stderr
+        cod, s = roda("custo", self.p, "--motor", "kling")
+        self.assertEqual(cod, 1)
+        self.assertIn("refs_max", s)
+        self.assertNotIn("Traceback", s)
+        self.assertIn("1 cena por clipe", roda("motores")[1].split("kling")[0])  # com 2 imagens, avisa antes
+        self.assertIn("8 clipes", roda("custo", self.p, "--motor", "seedance")[1])
+
     def test_receita_nao_fala_de_um_servico_so(self):
         cli("pedidos", self.p, "--motor", "kling")
         for a in (self.p / "pedidos/2-clipes-kling").glob("*.txt"):

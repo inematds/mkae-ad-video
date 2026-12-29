@@ -10,7 +10,7 @@ You want a comedy ad for your business without subscribing to yet another servic
 
 ## 📖 User guide
 
-Full guide, with the ready-made example: **https://inematds.github.io/mkae-ad-video/guia/en/** · Build it from scratch: **[PLAYBOOK.md](PLAYBOOK.en.md)**
+Full guide, with the ready-made example: **https://inematds.github.io/mkae-ad-video/guia/en/** · Build it from scratch: **[PLAYBOOK.en.md](PLAYBOOK.en.md)**
 
 ## Ask your AI to do it with you
 
@@ -20,7 +20,7 @@ Once I say yes, download the kit, run the tests and show me the result.
 Then ask me, one thing at a time: what my business is, what goes wrong in its daily routine, which video generator I have (or none) and the format of the ad.
 Give me 3 joke ideas in blocks of two scenes. I pick one, and you fill in plano.json and run the check.
 Make the images and show them to me one by one before moving on.
-If I have a generator, tell me how many clips and seconds there are, wait for me to see the price and write the prompts. Start with just one clip.
+If I have a generator, tell me how many clips and seconds there are, wait for me to check the price, then write the prompts. Start with just one clip.
 Never generate video, spend credits, use a paid key or send email unless I ask.
 Talk to me in English; the program writes in Portuguese.
 ```
@@ -46,7 +46,7 @@ The guide and the kit are free. What may cost money is the video generator you c
 - **⚙️ Program, no charge:** checking the plan, writing the prompts, doing the math, animating by code and assembling.
 - **🧠 AI by subscription:** the images are made through Codex and use your ChatGPT plan's quota. You can use another image generator.
 - **🔌 Video generator:** you use it on the service's website, with your own account. Check the price on the official site. The kit doesn't call any generator on its own.
-- **Reference:** the author of the recipe spent 315 credits (35 per 5 s block at 720p) on a 34 s ad, on Seedance 2.6 through Higgsfield, on 22/12/2026.
+- **Reference:** the author of the recipe spent 315 credits (35 per 5 s block at 720p) on a 34 s ad, on Seedance 2.6 through Higgsfield, on December 22, 2026.
 
 ## What's in the kit
 
@@ -69,19 +69,19 @@ This kit is for making an AI ad without depending on a single generator. For tha
 - **[Generator profiles](motores.json)**: duration, cut, sound, cautions, source and date for each one.
 - **[The bread ad](exemplo/)**: the complete example, with plan, images, sounds and the finished video.
 - **[Blank plan](modelos/plano.json)** and **[brand sheet](modelos/marca.json)**: to fill in.
-- **[Two emails](modelos/emails.md)**: to offer a sample, with no promise of a sale.
+- **[Two emails](modelos/emails.en.md)**: to offer a sample, with no promise of a sale.
 - **[Playbook](PLAYBOOK.en.md)**: how to build the system from an empty folder.
-- **[17 tests](tests/)**: they check that the program works on your computer.
+- **[18 tests](tests/)**: they check that the program works on your computer.
 
 ---
 
 ## Technical installation
 
-Python 3.9+ (standard library only) and ffmpeg. The Codex CLI is optional, for the `quadros` command. Tested on Linux, with Python 3.12, on 29/12/2026.
+Python 3.9+ (standard library only) and ffmpeg. The Codex CLI is optional, for the `quadros` command. Tested on Linux, with Python 3.12, on December 29, 2026.
 
 ```bash
 git clone https://github.com/inematds/mkae-ad-video && cd mkae-ad-video
-python3 -m unittest discover -s tests     # 17 tests, no internet and no key
+python3 -m unittest discover -s tests     # 18 tests, no internet and no key
 python3 anuncio.py motores
 python3 anuncio.py confere exemplo
 ```
